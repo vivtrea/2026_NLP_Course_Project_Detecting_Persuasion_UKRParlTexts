@@ -1,0 +1,3 @@
+,loss,accuracy,precision,recall,f1,macro_f1,pred_persuasive_share,collapsed,zero_f1_epochs,train_rows,lr,fp16
+base_parlamint_llm,0.5943,0.7413,0.7373,0.7207,0.7289,0.7408,0.472,False,0,2012,2e-05,True
+large_parlamint_llm_fp32,0.6248,0.6978,0.6781,0.7117,0.6945,0.6978,0.507,False,2,2012,1.5e-05,False

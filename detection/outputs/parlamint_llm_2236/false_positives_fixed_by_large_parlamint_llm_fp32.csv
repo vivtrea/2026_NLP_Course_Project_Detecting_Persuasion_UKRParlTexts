@@ -1,0 +1,13 @@
+filename,start,end,content,techniques,persuasion_strategies,Attack_on_Reputation,Justification,Distraction,Simplification,Call,Manipulative_Wording,content_uk,label,pred_base_parlamint_llm,pred_large_parlamint_llm_fp32
+pl_defence_22_05_2024_n03.txt,3278,3341,"Ludzie, proszę państwa, w Cegielskim praktycznie nic nie robią.",[],[],False,False,False,False,False,False,"Люди, панове, в Цегельському практично нічого не роблять.",0,1,0
+pl_eu_03_04_2025_n06.txt,1,130,"W kwestii dotyczącej konkurencyjności Rada stwierdziła, że to musi być pełna odpowiedź, niejako pokłosie raportu Maria Draghiego.",[],[],False,False,False,False,False,False,"Щодо конкурентоспроможності Рада заявила, що це має бути повна відповідь, як наслідок звіту Марії Драгі.",0,1,0
+pl_abortion_11_04_2024_n05.txt,366,429,Dyskusja na temat aborcji toczy się w Polsce od wielu miesięcy.,[],[],False,False,False,False,False,False,Дискусія про аборти триває в Польщі вже багато місяців.,0,1,0
+pl_defence_07_03_2025_n03.txt,2387,2438,"Dzisiaj możemy powiedzieć, że nie ulegliśmy iluzji.",[],[],False,False,False,False,False,False,"Сьогодні ми можемо сказати, що не піддалися ілюзії.",0,1,0
+pl_abortion_11_04_2024_n08.txt,1386,1419,"Nawet one uznały, że to za wiele.",[],[],False,False,False,False,False,False,"Навіть одні визнали, що це занадто.",0,1,0
+pl_eu_03_04_2025_n05.txt,4119,4186,Rola Polski była bardzo ważna w trakcie węgierskiego przewodnictwa.,[],[],False,False,False,False,False,False,Роль Польщі була дуже важливою під час угорського головування.,0,1,0
+pl_abortion_11_04_2024_n13.txt,6338,6371,"Bóg dał sumienie, dał wolną wolę.",[],[],False,False,False,False,False,False,"Бог дав совість, дав вільну волю.",0,1,0
+pl_eu_12_06_2024_n01.txt,7159,7189,Będziemy popierać ten wniosek.,[],[],False,False,False,False,False,False,Ми підтримаємо цю пропозицію.,0,1,0
+pl_abortion_11_04_2024_n05.txt,4987,5030,I jeszcze słowo o hipokrytach i hipokryzji.,[],[],False,False,False,False,False,False,Ще одне слово про лицемірів і лицемірство.,0,1,0
+pl_abortion_11_04_2024_n12.txt,6680,6722,Już poproszę na mównicę pana posła Mulawę.,[],[],False,False,False,False,False,False,Вже попрошу на трибуну пана посла Мулаву.,0,1,0
+pl_abortion_11_04_2024_n02.txt,1114,1164,"Wzywa policję, funkcjonariusze zabierają tabletki.",[],[],False,False,False,False,False,False,"Кличе поліцію, правоохоронці забирають таблетки.",0,1,0
+pl_hate_speech_act_19_12_2024_n01.txt,4955,5040,"Czy zatem można mieć dalej wątpliwości, czy istnieje coś takiego jak mowa nienawiści?",[],[],False,False,False,False,False,False,"Чи можна далі сумніватися, чи існує таке поняття, як мова ненависті?",0,1,0

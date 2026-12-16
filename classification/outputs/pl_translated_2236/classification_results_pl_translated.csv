@@ -1,0 +1,5 @@
+run,threshold,micro_f1,macro_f1,micro_precision,micro_recall,group_micro_f1,group_macro_f1,detection_f1,techniques_predicted,labels_per_sentence,collapsed,zero_f1_epochs,train_rows,lr,fp16
+base_pl_translated,0.3,0.2045,0.1042,0.1378,0.3962,0.3842,0.2838,0.6199,14,2.287,False,2,2012,2e-05,True
+base_pl_translated,tuned,0.1421,0.1027,0.0857,0.4153,0.3508,0.3189,0.6808,21,3.8543,False,2,2012,2e-05,True
+large_pl_translated_fp32,0.3,0.2584,0.2001,0.1763,0.4836,0.4505,0.3654,0.7706,24,2.1826,False,1,2012,1.5e-05,False
+large_pl_translated_fp32,tuned,0.2265,0.1751,0.1609,0.3825,0.4409,0.3634,0.7661,25,1.8913,False,1,2012,1.5e-05,False

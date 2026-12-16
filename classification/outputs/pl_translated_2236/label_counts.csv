@@ -1,0 +1,26 @@
+,group,train subsample,PL test
+Name_Calling-Labeling,Attack on Reputation,56,11
+Guilt_by_Association,Attack on Reputation,23,4
+Doubt,Attack on Reputation,173,26
+Appeal_to_Hypocrisy,Attack on Reputation,113,15
+Questioning_the_Reputation,Attack on Reputation,142,33
+Flag_Waving,Justification,103,17
+Appeal_to_Authority,Justification,52,12
+Appeal_to_Popularity,Justification,45,8
+Appeal_to_Fear-Prejudice,Justification,108,32
+Appeal_to_Values,Justification,141,19
+Straw_Man,Distraction,35,6
+Whataboutism,Distraction,13,3
+Red_Herring,Distraction,35,7
+Appeal_to_Pity,Distraction,67,8
+Causal_Oversimplification,Simplification,22,2
+False_Dilemma-No_Choice,Simplification,28,3
+Consequential_Oversimplification,Simplification,21,6
+False_Equivalence,Simplification,29,4
+Slogans,Call,70,5
+Conversation_Killer,Call,80,16
+Appeal_to_Time,Call,37,8
+Loaded_Language,Manipulative Wording,232,44
+Obfuscation-Vagueness-Confusion,Manipulative Wording,38,11
+Exaggeration-Minimisation,Manipulative Wording,60,21
+Repetition,Manipulative Wording,140,45

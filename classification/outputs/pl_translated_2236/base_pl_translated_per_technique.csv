@@ -1,0 +1,26 @@
+,group,precision,recall,f1,support
+Name_Calling-Labeling,Attack on Reputation,0.095,0.364,0.151,11
+Guilt_by_Association,Attack on Reputation,0.021,0.25,0.039,4
+Doubt,Attack on Reputation,0.065,0.423,0.113,26
+Appeal_to_Hypocrisy,Attack on Reputation,0.03,0.133,0.049,15
+Questioning_the_Reputation,Attack on Reputation,0.208,0.303,0.247,33
+Flag_Waving,Justification,0.167,0.294,0.213,17
+Appeal_to_Authority,Justification,0.028,0.167,0.048,12
+Appeal_to_Popularity,Justification,0.0,0.0,0.0,8
+Appeal_to_Fear-Prejudice,Justification,0.17,0.562,0.261,32
+Appeal_to_Values,Justification,0.125,0.842,0.218,19
+Straw_Man,Distraction,0.067,0.833,0.123,6
+Whataboutism,Distraction,0.022,0.333,0.041,3
+Red_Herring,Distraction,0.0,0.0,0.0,7
+Appeal_to_Pity,Distraction,0.048,0.5,0.088,8
+Causal_Oversimplification,Simplification,0.0,0.0,0.0,2
+False_Dilemma-No_Choice,Simplification,0.0,0.0,0.0,3
+Consequential_Oversimplification,Simplification,0.0,0.0,0.0,6
+False_Equivalence,Simplification,0.022,0.75,0.043,4
+Slogans,Call,0.019,0.6,0.038,5
+Conversation_Killer,Call,0.0,0.0,0.0,16
+Appeal_to_Time,Call,0.0,0.0,0.0,8
+Loaded_Language,Manipulative Wording,0.242,0.682,0.357,44
+Obfuscation-Vagueness-Confusion,Manipulative Wording,0.06,0.818,0.112,11
+Exaggeration-Minimisation,Manipulative Wording,0.104,0.571,0.176,21
+Repetition,Manipulative Wording,0.193,0.356,0.25,45
