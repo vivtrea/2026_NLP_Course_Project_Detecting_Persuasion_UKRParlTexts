@@ -241,7 +241,8 @@ def load_model():
         bnb_4bit_compute_dtype=torch.bfloat16,
     )
     model = Gemma3ForConditionalGeneration.from_pretrained(
-        MODEL_ID, quantization_config=quantization, device_map="auto", token=token
+        # bf16 for the non-quantized layers: transformers 4.x defaults them to fp16 with bitsandbytes, and Gemma 3 overflows (NaN logits, only <pad> output)
+        MODEL_ID, quantization_config=quantization, torch_dtype=torch.bfloat16, device_map="auto", token=token
     ).eval()
     processor = AutoProcessor.from_pretrained(MODEL_ID, token=token)
     processor.tokenizer.padding_side = "left"  # batched generation needs left padding
