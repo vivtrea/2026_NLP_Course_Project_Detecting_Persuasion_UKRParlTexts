@@ -1,0 +1,4 @@
+gradio>=6.33
+transformers
+torch
+pandas

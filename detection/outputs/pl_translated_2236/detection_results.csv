@@ -1,0 +1,4 @@
+,loss,accuracy,precision,recall,f1,macro_f1,collapsed,train_rows,lr,fp16
+base_2236,0.4735,0.7848,0.7375,0.8604,0.7942,0.7843,False,2012,2e-05,True
+large_full_fp16,0.4819,0.7674,0.7489,0.7793,0.7638,0.7673,False,2528,1.5e-05,True
+large_2236_fp32,0.4525,0.7935,0.7343,0.8964,0.8073,0.7924,False,2012,1.5e-05,False
