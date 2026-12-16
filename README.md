@@ -1,3 +1,14 @@
+<p align="center">
+  <a href="https://huggingface.co/spaces/vivtrea/persuasion-detection-uk"><img src="assets/readme_banner.svg" alt="Persuasion detector: persuasion techniques in Ukrainian parliamentary speech" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/spaces/vivtrea/persuasion-detection-uk"><img src="https://img.shields.io/badge/demo-Hugging%20Face%20Space-d97757?style=flat-square&labelColor=1f1d1a" alt="Demo on Hugging Face Spaces"></a>
+  <a href="#models-on-the-hugging-face-hub"><img src="https://img.shields.io/badge/models-6%20on%20the%20Hub-4f6fd0?style=flat-square&labelColor=1f1d1a" alt="Models on the Hugging Face Hub"></a>
+  <a href="#results"><img src="https://img.shields.io/badge/task-SlavicNLP%202025%2C%20Subtasks%201%20and%202-b45309?style=flat-square&labelColor=1f1d1a" alt="SlavicNLP 2025 Shared Task, Subtasks 1 and 2"></a>
+  <img src="https://img.shields.io/badge/UCU-NLP%202026-8e4ec6?style=flat-square&labelColor=1f1d1a" alt="UCU NLP 2026">
+</p>
+
 # Detecting and Classifying Persuasion Techniques in Ukrainian Parliamentary Texts
 
 UCU NLP course project, 2026. We adapt the SlavicNLP 2025 Shared Task on persuasion techniques to Ukrainian, a language
@@ -8,18 +19,41 @@ the shared task did not cover. Every sentence of a Verkhovna Rada speech gets tw
 
 There was no annotated Ukrainian data, so we built three training sources and fine-tuned XLM-RoBERTa on each:
 
-| Source | Training data | How it was labelled |
-|---|---|---|
-| A | Polish parliamentary sentences, machine-translated to Ukrainian | human labels from the Polish corpus |
-| B | ParlaMint-UA sentences (real Verkhovna Rada speech) | labelled by an LLM (Lapa) |
-| C | UA persuasion corpus (Ukrainian parliamentary sentences) | human labels (private data) |
+| | Source | Training data | How it was labelled |
+|---|---|---|---|
+| ![A](https://img.shields.io/badge/-A-d97757?style=flat-square) | Translated Polish | Polish parliamentary sentences, machine-translated to Ukrainian | human labels from the Polish corpus |
+| ![B](https://img.shields.io/badge/-B-0e7490?style=flat-square) | ParlaMint-UA, LLM labels | ParlaMint-UA sentences (real Verkhovna Rada speech) | labelled by an LLM (Lapa) |
+| ![C](https://img.shields.io/badge/-C-7c3aed?style=flat-square) | UA persuasion corpus | Ukrainian parliamentary sentences | human labels (private data) |
 
-All models are evaluated on the same three test sets and can be tried in the demo:
-**https://huggingface.co/spaces/vivtrea/persuasion-detection-uk**
+## Try the demo
+
+<table>
+  <tr>
+    <td width="200" align="center">
+      <a href="https://huggingface.co/spaces/vivtrea/persuasion-detection-uk"><img src="assets/qrcode_demo.png" width="180" alt="QR code linking to the demo"></a>
+    </td>
+    <td>
+      <b><a href="https://huggingface.co/spaces/vivtrea/persuasion-detection-uk">huggingface.co/spaces/vivtrea/persuasion-detection-uk</a></b>
+      <br><br>
+      Paste an excerpt from a Verkhovna Rada speech, or pick one of 12 real excerpts from our gold test set.
+      The app splits it into sentences and runs all 6 models: for every sentence, the detectors A, B and C give
+      the probability that it is persuasive, and the classifiers name the most likely techniques next to the human labels.
+      Two sliders move the detection and classification thresholds without running the models again.
+      <br><br>
+      Runs on a free ZeroGPU Space: if it has been idle, it may take a while to start.
+    </td>
+  </tr>
+</table>
 
 ## Authors
 
-Roman Pempus, Iryna Svyrydenko, Andrii Hovorov
+<table>
+  <tr>
+    <td align="center"><b>Roman Pempus</b></td>
+    <td align="center"><b>Iryna Svyrydenko</b></td>
+    <td align="center"><b>Andrii Hovorov</b></td>
+  </tr>
+</table>
 
 ## Results
 
@@ -65,6 +99,7 @@ classification/             Subtask 2 training (same layout as detection/)
 evaluation/                 all final models on all three test sets
 demo/                       Gradio app, deployed as a Hugging Face Space
 deprecated/                 early experiments, kept for the record (see deprecated/README.md)
+assets/                     images for this README
 ```
 
 File names follow `<task>_<training source>_<detail>`, for example `detection_pl_translated_2236.ipynb` (detection,
