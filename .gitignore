@@ -25,6 +25,11 @@ htmlcov/
 # --- Jupyter ---
 .ipynb_checkpoints/
 
+# --- Data that must not be committed ---
+data/parlamint/raw/
+ua_persuasion_sentences*.jsonl
+ua_heldout*.csv
+
 # --- Models / training outputs ---
 results/
 wandb/

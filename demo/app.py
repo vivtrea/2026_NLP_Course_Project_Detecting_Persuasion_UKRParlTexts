@@ -57,7 +57,7 @@ GROUPS = {
 GROUP_OF = {t: g for g, ts in GROUPS.items() for t in ts}
 
 # Real Verkhovna Rada excerpts from the final (adjudicated) gold test set: context + one annotated sentence.
-# Built by make_examples.py from data/parlamint/annotated/final_gold_150.csv.
+# Built by make_examples.py from data/parlamint/annotated/gold_final_150.csv.
 EXAMPLES = json.loads((Path(__file__).parent / "examples.json").read_text(encoding="utf-8"))
 GOLD = {e["sentence"].strip(): e["gold"] for e in EXAMPLES}
 

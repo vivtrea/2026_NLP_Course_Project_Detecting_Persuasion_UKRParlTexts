@@ -1,7 +1,17 @@
-import pandas as pd
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+"""Translate the first 100 Polish training rows to Ukrainian with Opus-MT (Helsinki-NLP/opus-mt-pl-uk), on CPU.
+
+Run from anywhere: python translation/translation_opus.py
+Reads data/translated/pl_train_first100_translated_lapa.csv (for its Polish `content` column),
+writes data/translated/pl_train_first100_translated_opus.csv.
+"""
 import time
+from pathlib import Path
+
+import pandas as pd
 import torch
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+TRANSLATED = Path(__file__).resolve().parents[1] / "data" / "translated"
 
 def main():
     model_name = "Helsinki-NLP/opus-mt-pl-uk"
@@ -12,7 +22,7 @@ def main():
     model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
     
     print("Loading data...")
-    df = pd.read_csv("PL_train_first_100_uk.csv")
+    df = pd.read_csv(TRANSLATED / "pl_train_first100_translated_lapa.csv")
     
     # Extract Polish sentences
     polish_texts = df["content"].tolist()
@@ -43,7 +53,7 @@ def main():
     # Replace the translation column
     df["content_uk"] = translations
     
-    output_file = "PL_train_first_100_uk_opus.csv"
+    output_file = TRANSLATED / "pl_train_first100_translated_opus.csv"
     df.to_csv(output_file, index=False)
     print(f"Saved translated data to {output_file}")
 

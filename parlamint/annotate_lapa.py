@@ -38,8 +38,8 @@ JSON_RE = re.compile(r"\{.*?\}", re.S)
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = Path(os.environ.get("ANNOTATION_OUT_DIR", ROOT / "data" / "parlamint" / "llm"))
 PARLAMINT_FILE = ROOT / "data" / "parlamint" / "parlamint_ua_sample.csv"
-PL_TRAIN_FILES = [ROOT / "data" / "translated" / "PL_train_translated_lapa.csv", ROOT / "data" / "original" / "PL_train.csv"]
-PL_TEST_FILES = [ROOT / "data" / "translated" / "PL_test_translated_lapa.csv", ROOT / "PL_test_translated_lapa.csv"]
+PL_TRAIN_FILES = [ROOT / "data" / "translated" / "pl_train_translated_lapa.csv", ROOT / "data" / "original" / "pl_train.csv"]
+PL_TEST_FILES = [ROOT / "data" / "translated" / "pl_test_translated_lapa.csv", ROOT / "pl_test_translated_lapa.csv"]
 # pool of prompt examples that pl_dev excludes; same values as the Claude run, so pl_dev is the same rows
 SEED = 42
 POOL_EXAMPLES_PER_TECHNIQUE = 2

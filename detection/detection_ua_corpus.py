@@ -1,8 +1,9 @@
 """Persuasion detection (binary) trained only on Ukrainian sentences.
 
-Data: data/ua_persuasion_sentences.jsonl (private - never commit it or results/).
+Data: ua_persuasion_sentences.jsonl, private and kept outside the repo (default: next to the repo folder;
+--data PATH to point elsewhere). Never commit it or results/.
 Evaluation: 5-fold cross-validation split by document, so no sitting is in train and test at once.
-Model setup follows detection/pl.tr.data_detection.ipynb (XLM-R, lr 2e-5, batch 16), but up to 10 epochs with early stopping on val F1.
+Model setup follows deprecated/pl.tr.data_detection.ipynb (XLM-R, lr 2e-5, batch 16), but up to 10 epochs with early stopping on val F1.
 
 --notebook: exactly the notebook's hyperparameters (4 epochs, no warmup, max_length 256, no early stopping).
 xlm-roberta-large always: fp32, lr 1e-5, 10% warmup, class-weighted loss, early stopping only after val F1 > 0
@@ -12,7 +13,7 @@ xlm-roberta-large always: fp32, lr 1e-5, 10% warmup, class-weighted loss, early 
          and save it to results/.../final_model (fp16). Metrics for reporting come from the CV run.
 --epochs N: override the number of epochs (default 4 with --notebook, 10 otherwise).
 
-Run: .venv/Scripts/python.exe detection/ua_detection.py [--model xlm-roberta-large] [--notebook] [--epochs N]
+Run: .venv/Scripts/python.exe detection/detection_ua_corpus.py [--model xlm-roberta-large] [--notebook] [--epochs N] [--data PATH]
 """
 import argparse
 import json
@@ -37,7 +38,7 @@ from transformers import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_FILE = ROOT / "data" / "ua_persuasion_sentences.jsonl"
+DATA_FILE = ROOT.parent / "ua_persuasion_sentences.jsonl"  # private: outside the repo; --data overrides
 SEED = 42
 N_FOLDS = 5
 MAX_LENGTH = 128  # sentences: median 7 words, max 122 (notebook used 256)
@@ -140,15 +141,18 @@ def train_fold(model_name: str, train: pd.DataFrame, val: pd.DataFrame, test: pd
 
 
 def main() -> None:
+    global DATA_FILE  # --data replaces the default path for load_data / load_ua
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="xlm-roberta-base")
     parser.add_argument("--notebook", action="store_true", help="use the notebook's hyperparameters")
     parser.add_argument("--final", action="store_true", help="train one model on all data and save it")
     parser.add_argument("--epochs", type=int, help="default: 4 with --notebook, 10 otherwise")
+    parser.add_argument("--data", type=Path, default=DATA_FILE, help="path to ua_persuasion_sentences.jsonl")
     cli = parser.parse_args()
+    DATA_FILE = cli.data
     model_name = cli.model
     epochs = cli.epochs or (4 if cli.notebook else 10)
-    out_dir = ROOT / "results" / f"ua_detection_{model_name.split('/')[-1]}{'_notebook' if cli.notebook else ''}{f'_{epochs}ep' if cli.epochs else ''}"
+    out_dir = ROOT / "results" / f"detection_ua_corpus_{model_name.split('/')[-1]}{'_notebook' if cli.notebook else ''}{f'_{epochs}ep' if cli.epochs else ''}"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     df = load_data()

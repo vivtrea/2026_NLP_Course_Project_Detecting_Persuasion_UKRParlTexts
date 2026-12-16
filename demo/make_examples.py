@@ -1,4 +1,4 @@
-"""Build demo/examples.json from the adjudicated gold set (data/parlamint/annotated/final_gold_150.csv).
+"""Build demo/examples.json from the adjudicated gold set (data/parlamint/annotated/gold_final_150.csv).
 
 Each example is a real Verkhovna Rada excerpt: the context shown to annotators + the annotated sentence.
 Picks persuasive sentences that together cover as many different techniques as possible, plus a few neutral ones.
@@ -17,7 +17,7 @@ from app import split_sentences  # the demo's own splitter: the gold sentence mu
 N_PERSUASIVE, N_NEUTRAL, MAX_CHARS = 9, 3, 650
 ROOT = Path(__file__).resolve().parents[1]
 
-gold = pd.read_csv(ROOT / "data/parlamint/annotated/final_gold_150.csv")
+gold = pd.read_csv(ROOT / "data/parlamint/annotated/gold_final_150.csv")
 gold["labels"] = gold["labels"].map(ast.literal_eval)
 gold["date"] = gold["id"].str.extract(r"_(\d{4}-\d{2}-\d{2})")[0]
 gold["text"] = (gold["context"].fillna("") + " " + gold["content_uk"]).str.strip()

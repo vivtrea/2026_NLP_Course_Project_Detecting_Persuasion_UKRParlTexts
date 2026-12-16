@@ -23,7 +23,7 @@ RAW_DIR = ROOT / "data" / "parlamint" / "raw"
 TXT_DIR = RAW_DIR / "ParlaMint-UA.txt"
 ARCHIVE = RAW_DIR / "ParlaMint-UA.tgz"
 ARCHIVE_URL = "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1859/ParlaMint-UA.tgz?sequence=39&isAllowed=y"
-PL_TRAIN = ROOT / "data" / "original" / "PL_train.csv"
+PL_TRAIN = ROOT / "data" / "original" / "pl_train.csv"
 OUTPUT_DIR = ROOT / "data" / "parlamint"
 # for people: id, then the text in reading order (context -> sentence), metadata at the end
 READING_COLUMNS = ["id", "context", "content_uk"]

@@ -1,14 +1,15 @@
 """Persuasion technique classification (Subtask 2: multi-label, 25 techniques) trained on Ukrainian sentences.
 
-Data: data/ua_persuasion_sentences.jsonl (private - never commit it or results/).
-Evaluation: 5-fold cross-validation split by document, the same folds as detection/ua_detection.py,
+Data: ua_persuasion_sentences.jsonl, private and kept outside the repo (default: next to the repo folder;
+--data PATH to point elsewhere). Never commit it or results/.
+Evaluation: 5-fold cross-validation split by document, the same folds as detection/detection_ua_corpus.py,
 plus every fold model is scored on the 460 PL test rows (translated, human labels), like the classification notebooks.
 Metrics follow classification_parlamint_llm_2236.ipynb (threshold 0.3 and per-technique thresholds tuned on validation),
 but training does not: the notebook baseline (lr 5e-5, no warmup, best epoch by micro F1 at 0.3) collapsed on UA.
 Here: BCE with per-technique pos_weight (n_neg/n_pos, capped at 10), lr 2e-5 base / 1e-5 large, 10% warmup,
 15 epochs, best epoch by val loss; batch 8 (large: x grad accum 2), max_len 256, fp16 base / fp32 large.
 
-Run: python classification/ua_classification.py [--model xlm-roberta-large]
+Run: python classification/classification_ua_corpus.py [--model xlm-roberta-large] [--final] [--data PATH]
 """
 import argparse
 import ast
@@ -25,9 +26,9 @@ from sklearn.model_selection import StratifiedGroupKFold
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, Trainer, TrainingArguments, set_seed
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "detection"))
-from ua_detection import DATA_FILE, MARKUP, N_FOLDS, ROOT, SEED  # same data cleanup and folds as detection
+from detection_ua_corpus import DATA_FILE, MARKUP, N_FOLDS, ROOT, SEED  # same data cleanup and folds as detection
 
-PL_TEST = ROOT / "data" / "translated" / "PL_test_translated_lapa.csv"
+PL_TEST = ROOT / "data" / "translated" / "pl_test_translated_lapa.csv"
 EPOCHS = 15
 GROUPS = {
     "Attack on Reputation": ["Name_Calling-Labeling", "Guilt_by_Association", "Doubt", "Appeal_to_Hypocrisy", "Questioning_the_Reputation"],
@@ -74,7 +75,7 @@ def to_y(techs) -> np.ndarray:
 
 
 def load_ua() -> pd.DataFrame:
-    """Same cleanup and row order as ua_detection.load_data (so the folds match); techniques of duplicates are merged."""
+    """Same cleanup and row order as detection_ua_corpus.load_data (so the folds match); techniques of duplicates are merged."""
     df = pd.read_json(DATA_FILE, lines=True, encoding="utf-8")
     df["text"] = df["text"].str.strip()
     df = df[~df["text"].str.match(MARKUP)]
@@ -200,12 +201,15 @@ def self_check():
 
 
 def main():
+    global DATA_FILE  # --data replaces the default path for load_data / load_ua
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="xlm-roberta-base")
     parser.add_argument("--final", action="store_true", help="train one model on all documents and save it")
+    parser.add_argument("--data", type=Path, default=DATA_FILE, help="path to ua_persuasion_sentences.jsonl")
     cli = parser.parse_args()
+    DATA_FILE = cli.data
     model_name = cli.model
-    out_dir = ROOT / "results" / f"ua_classification_{model_name.split('/')[-1]}"
+    out_dir = ROOT / "results" / f"classification_ua_corpus_{model_name.split('/')[-1]}"
     out_dir.mkdir(parents=True, exist_ok=True)
     self_check()
 

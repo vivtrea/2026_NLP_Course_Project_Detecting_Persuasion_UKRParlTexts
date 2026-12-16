@@ -1,0 +1,18 @@
+# Core: data preparation, EDA, training scripts, evaluation (Python 3.10+)
+pandas
+numpy
+scikit-learn>=1.8  # evaluation/make_ua_heldout.py needs exactly 1.8: older versions split the UA corpus differently
+torch
+transformers
+datasets
+accelerate
+huggingface_hub
+matplotlib
+openpyxl  # translation_evaluation/manual_evaluation.ipynb reads the .xlsx sheet
+
+# Only for single steps (install when you run them):
+# bitsandbytes      translation/translation_lapa.ipynb, parlamint/annotate_lapa.py (4-bit, CUDA GPU)
+# vllm              parlamint/annotate_lapa_vllm.ipynb (GPU with 40 GB or more)
+# unbabel-comet     translation_evaluation/comet_kiwi_first100.ipynb
+# deepl python-dotenv  translation/translation_deepl.ipynb
+# The demo has its own requirements: demo/requirements.txt
