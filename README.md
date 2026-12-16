@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/spaces/vivtrea/persuasion-detection-uk"><img src="https://img.shields.io/badge/demo-Hugging%20Face%20Space-d97757?style=flat-square&labelColor=1f1d1a" alt="Demo on Hugging Face Spaces"></a>
+  <a href="https://huggingface.co/datasets/vivtrea/parlamint-ua-persuasion"><img src="https://img.shields.io/badge/dataset-ParlaMint--UA%20persuasion-0e7490?style=flat-square&labelColor=1f1d1a" alt="Dataset on the Hugging Face Hub"></a>
   <a href="#models-on-the-hugging-face-hub"><img src="https://img.shields.io/badge/models-6%20on%20the%20Hub-4f6fd0?style=flat-square&labelColor=1f1d1a" alt="Models on the Hugging Face Hub"></a>
   <a href="#results"><img src="https://img.shields.io/badge/task-SlavicNLP%202025%2C%20Subtasks%201%20and%202-b45309?style=flat-square&labelColor=1f1d1a" alt="SlavicNLP 2025 Shared Task, Subtasks 1 and 2"></a>
   <img src="https://img.shields.io/badge/UCU-NLP%202026-8e4ec6?style=flat-square&labelColor=1f1d1a" alt="UCU NLP 2026">
@@ -45,6 +46,37 @@ There was no annotated Ukrainian data, so we built three training sources and fi
   </tr>
 </table>
 
+## Dataset
+
+<table>
+  <tr>
+    <td width="200" align="center">
+      <a href="https://huggingface.co/datasets/vivtrea/parlamint-ua-persuasion"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-lg.svg" alt="Dataset on the Hugging Face Hub"></a>
+      <br><br>
+      <img src="https://img.shields.io/badge/license-CC%20BY%204.0-1f1d1a?style=flat-square" alt="CC BY 4.0">
+    </td>
+    <td>
+      <b><a href="https://huggingface.co/datasets/vivtrea/parlamint-ua-persuasion">huggingface.co/datasets/vivtrea/parlamint-ua-persuasion</a></b>
+      <br><br>
+      Sentences from Verkhovna Rada speeches (ParlaMint-UA 4.0, 2012-2023) labelled with the 25 persuasion techniques.
+      The LLM-labelled part is the training data of source B; the human gold part is our test set <code>parlamint_gold</code>.
+      No sitting appears in both parts.
+    </td>
+  </tr>
+</table>
+
+| Config | Split | Sentences | Persuasive | Labels |
+|---|---|---|---|---|
+| `llm_annotated` | `train` | 2,995 | 42% | Lapa LLM, prompt `lapa-v2` (not checked by people) |
+| `gold` | `test` | 150 | 30% | two independent annotators, disagreements resolved by a third |
+
+```python
+from datasets import load_dataset
+
+train = load_dataset("vivtrea/parlamint-ua-persuasion", "llm_annotated", split="train")
+test = load_dataset("vivtrea/parlamint-ua-persuasion", "gold", split="test")
+```
+
 ## Authors
 
 <table>
@@ -57,8 +89,8 @@ There was no annotated Ukrainian data, so we built three training sources and fi
 
 ## Results
 
-Three test sets: the 460-sentence Polish test set translated to Ukrainian (`pl_test`), 150 ParlaMint-UA sentences with
-adjudicated labels from two of us (`parlamint_gold`), and 345 held-out sentences of the UA corpus (`ua_heldout`).
+Three test sets: the 460-sentence Polish test set translated to Ukrainian (`pl_test`), 150 ParlaMint-UA sentences labelled by two
+annotators with disagreements resolved by a third (`parlamint_gold`, [on the Hub](https://huggingface.co/datasets/vivtrea/parlamint-ua-persuasion)), and 345 held-out sentences of the UA corpus (`ua_heldout`).
 Produced by `evaluation/evaluate_demo_models.ipynb`; all numbers are in `evaluation/outputs/`.
 
 Detection, F1 of the positive class at threshold 0.5:
@@ -118,7 +150,7 @@ trained on translated Polish, 2,236 training rows) or `classification_ua_corpus.
 | `data/parlamint/parlamint_ua_<split>.csv` | the three splits as separate files, with empty label columns for annotation | `parlamint/prepare_parlamint.py` |
 | `data/parlamint/llm/lapa-v2-vllm_*` | LLM (Lapa, prompt `lapa-v2`) labels and raw answers for ParlaMint and for a Polish dev set: **training data of source B** | `parlamint/annotate_lapa_vllm.ipynb` |
 | `data/parlamint/annotated/gold_andrii.csv`, `gold_iryna.csv` | the 150 `gold_test` sentences labelled independently by two annotators | Label Studio |
-| `data/parlamint/annotated/gold_disagreements.csv`, `gold_final_150.csv` | the disagreements and the final adjudicated labels: **test set `parlamint_gold`** | `data_understanding/annotator_agreement.ipynb` |
+| `data/parlamint/annotated/gold_disagreements.csv`, `gold_final_150.csv` | the disagreements and the final labels after a third annotator resolved them: **test set `parlamint_gold`** | `data_understanding/annotator_agreement.ipynb` |
 
 The UA persuasion corpus (`ua_persuasion_sentences.jsonl`, 2,236 lines, 1,772 sentences after removing speaker tags and duplicates; training data of source C) is private and
 not in the repository. Keep it next to the repository folder (or pass `--data PATH`); `.gitignore` blocks it from being
@@ -181,6 +213,7 @@ The other model size of sources A and B is public as well: `vivtrea/xlmr-base-uk
 
 ## References
 
+- ParlaMint-UA persuasion dataset (this project): https://huggingface.co/datasets/vivtrea/parlamint-ua-persuasion
 - Piskorski, J., Dimitrov, D. I., Ernst, M., Haneczok, J., Marcinczuk, M., Modzelewski, A., and Yangarber, R. (2026). A Corpus of Persuasion Techniques in Slavic Languages. Proceedings of LREC 2026, 3599-3616. https://doi.org/10.63317/46rmmqosdrgt
 - SlavicNLP 2025 Shared Task on the detection and classification of persuasion techniques in parliamentary debates and social media.
 - ParlaMint-UA 4.0, Ukrainian parliamentary corpus, CLARIN.SI repository, http://hdl.handle.net/11356/1859
