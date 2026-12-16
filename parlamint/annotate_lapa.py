@@ -29,8 +29,8 @@ from prepare_parlamint import STRATEGIES, technique_strategy
 
 
 MODEL_ID = "lapa-llm/lapa-v0.1.3-instruct"
-PROMPT_VERSION = "lapa-v1"
-NEGATIVE_EXAMPLES = 10   # with one example per technique
+PROMPT_VERSION = "lapa-v2"  # v2: 20 negative examples + conservative rules from the SlavicNLP annotation guidelines (v1 over-labelled: 82% positive vs 54% gold)
+NEGATIVE_EXAMPLES = 20   # all negatives in the pool; with one example per technique, ~44% of the examples are neutral
 MAX_NEW_TOKENS = 120     # the answer is a short JSON list
 BATCH_SIZE = 4           # lower it if CUDA runs out of memory
 JSON_RE = re.compile(r"\{.*?\}", re.S)
@@ -49,19 +49,19 @@ N_DEV = 100
 DEFINITIONS = {
     "Name_Calling-Labeling": "Labeling the target with a loaded word or phrase (insulting or praising) so the audience dislikes or likes them, instead of arguing.",
     "Guilt_by_Association": "Attacking the target by linking them to a person, group or idea the audience sees negatively.",
-    "Doubt": "Undermining the credibility of a person, institution or claim by questioning their competence, honesty or results, often through insinuation or suggestive questions.",
-    "Appeal_to_Hypocrisy": "Attacking the target by pointing out that their current words contradict their past actions or statements.",
-    "Questioning_the_Reputation": "Attacking the moral character or reputation of the target with negative, often unsupported claims, rather than their argument.",
+    "Doubt": "Questioning the credibility of someone or something (competence, honesty, results, readiness), often through insinuation or suggestive questions, to discredit them or their argument.",
+    "Appeal_to_Hypocrisy": "Attacking the opponent for behaviour or positions they showed in another situation (hypocrisy, inconsistency), so as not to take their current position seriously. Unlike Whataboutism, it attacks the opponent directly.",
+    "Questioning_the_Reputation": "Exposing negative information (true or false) about the target to damage their reputation or moral character, instead of addressing the argument (smears, poisoning the well).",
 
     "Flag_Waving": "Justifying a position by appealing to the pride or interests of a group (nation, party, religion, 'all Ukrainians').",
     "Appeal_to_Authority": "Supporting a claim mainly by the weight of an authority (expert, famous person, institution, the speaker themselves) rather than by evidence.",
     "Appeal_to_Popularity": "Claiming something is right because many people or the majority support it or do it.",
-    "Appeal_to_Values": "Linking a position to values the audience sees as positive (freedom, democracy, family, justice, peace, tradition).",
+    "Appeal_to_Values": "Using values seen as positive (tradition, religion, ethics, fairness, freedom, democracy, family) as an authoritative reference to justify a position.",
     "Appeal_to_Fear-Prejudice": "Promoting or rejecting an idea by exploiting fear of a (often exaggerated) threat or prejudice against a group.",
 
     "Straw_Man": "Replacing the opponent's position with a distorted, weaker version and attacking that instead.",
     "Red_Herring": "Introducing irrelevant material to move attention away from the issue under discussion.",
-    "Whataboutism": "Deflecting criticism by pointing to the opponent's other wrongdoing ('and what about you...') without answering it.",
+    "Whataboutism": "Deflecting criticism by switching the topic to the opponent's other wrongdoing ('and what about you...') without answering it. Unlike Appeal_to_Hypocrisy, the goal is to distract from the topic.",
     "Appeal_to_Pity": "Evoking pity, compassion or sympathy (suffering, victims, personal stories) to win support instead of giving arguments.",
 
     "Causal_Oversimplification": "Naming a single cause for a complex problem, or treating sequence or correlation as causation.",
@@ -154,7 +154,12 @@ def build_prompt(examples: pd.DataFrame) -> str:
     return f"""You annotate persuasion techniques in speeches from the Ukrainian parliament (Verkhovna Rada).
 List every technique from the taxonomy below that is present in the target sentence.
 - Label only the target sentence. The context only helps to understand it; do not label techniques that occur only in the context.
-- A sentence can contain several techniques, or none. Many parliamentary sentences are neutral or procedural.
+- Be conservative: label a technique only when it is clearly present. If you are unsure, do not label it.
+- Many parliamentary sentences, often the majority, contain no technique: procedural remarks, thanks, facts, numbers, descriptions of a bill, neutral statements. For these answer {{"techniques": []}}.
+- A sentence can contain several techniques, but most persuasive sentences contain only one or two.
+- Decide by the definitions, not by the names of the techniques.
+- This is not fact checking: whether the claim is true is irrelevant. Ignore your own opinion on the topic and do not use outside knowledge.
+- Irony is not a technique by itself, but it is often used to attack someone's reputation.
 
 Taxonomy (technique (strategy): definition):
 {definitions_text()}
@@ -275,7 +280,7 @@ def main() -> None:
     rows = rows.head(args.n) if args.n else rows
     prompt = build_prompt(lapa_examples(pool))
 
-    run = f"lapa_{args.source}"
+    run = f"{PROMPT_VERSION}_{args.source}"  # a new prompt version never resumes from an older run's answers
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     raw_path = OUT_DIR / f"{run}_raw.jsonl"
     done = {}
