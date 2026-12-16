@@ -233,6 +233,7 @@ def main() -> None:
     label_columns = technique_columns() + ANNOTATION_COLUMNS
     for split, part in sample.groupby("split"):
         path = OUTPUT_DIR / f"parlamint_ua_{split}.csv"
+        part = part.drop(columns="split")  # the file name already says it; kept in parlamint_ua_sample.csv
         if split != "llm_train":
             if has_annotations(path, label_columns):
                 print(f"{path.relative_to(ROOT)} already has annotations - not overwriting")
