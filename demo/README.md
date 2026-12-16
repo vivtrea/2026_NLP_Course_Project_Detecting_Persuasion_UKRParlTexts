@@ -30,7 +30,12 @@ The app reads either label name: `persuasive` (if the model config sets `id2labe
 
 ## Deploy as a Hugging Face Space
 
-Create a Gradio Space and upload the three files in this folder: `app.py`, `requirements.txt` and `examples.json`, plus this `README.md`, whose header configures the Space. The free CPU tier is enough. XLM-R large takes about 1–3 s per sentence there, and each model is downloaded once at its first request.
+A free account can host Gradio Spaces only on **ZeroGPU** hardware (up to 2 of them); CPU Spaces now need a PRO subscription.
+
+1. On huggingface.co, go to New → Space. Choose SDK **Gradio** and hardware **ZeroGPU**.
+2. Upload the files in this folder: `app.py`, `requirements.txt`, `examples.json` and this `README.md` (its header configures the Space), for example with `huggingface_hub.upload_folder(repo_id="<user>/<space>", repo_type="space", folder_path="demo", ignore_patterns=["__pycache__/*"])`.
+
+On ZeroGPU, `app.py` loads the models when the Space starts and runs them inside a `@spaces.GPU` function. A GPU is attached only for that call. Locally the `spaces` package is not installed, so the app runs on CPU. Free accounts have a daily ZeroGPU quota. One analysis takes a few seconds of it.
 
 ## Examples
 
