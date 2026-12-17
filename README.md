@@ -211,6 +211,18 @@ The committed data already contains the output of every step, so each step can b
 
 The other model size of sources A and B is public as well: `vivtrea/xlmr-base-uk-persuasion-detection-pl-translated`, `vivtrea/xlmr-base-uk-persuasion-techniques-pl-translated`, `vivtrea/xlmr-large-uk-persuasion-detection-parlamint-llm` and `r0mario/xlmr-large-uk-persuasion-techniques-parlamint-llm`.
 
+## Citation
+
+```bibtex
+@misc{hovorov_persuasion_ukrparltexts_2026,
+  author       = {Andrii Hovorov and Iryna Svyrydenko and Roman Pempus},
+  title        = {Detection and Classification of Persuasion Techniques in Ukrainian Parliamentary Debates},
+  year         = {2026},
+  publisher    = {GitHub},
+  howpublished = {\url{https://github.com/vivtrea/2026_NLP_Course_Project_Detecting_Persuasion_UKRParlTexts}}
+}
+```
+
 ## References
 
 - ParlaMint-UA persuasion dataset (this project): https://huggingface.co/datasets/vivtrea/parlamint-ua-persuasion
